@@ -14,7 +14,7 @@ export default function ForgotPasswordPage() {
 
         <div style={s.logo}>
           <div style={s.logoDot}>G</div>
-          <span style={s.logoName}>GestAssoc</span>
+          <span style={s.logoName}>POTTAL_AI</span>
         </div>
 
         <h2 style={s.title}>Mot de passe oublié ?</h2>

@@ -42,7 +42,7 @@ export default function AboutPage() {
       <nav style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 40px", height: 64, background: "#fff", borderBottom: "1px solid #e2e8f0", position: "sticky", top: 0, zIndex: 100 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
           <div style={{ width: 36, height: 36, background: "#1d4ed8", borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontWeight: 700, fontSize: 15 }}>G</div>
-          <span style={{ fontWeight: 700, fontSize: 16, color: "#0f172a" }}>GestAssoc</span>
+          <span style={{ fontWeight: 700, fontSize: 16, color: "#0f172a" }}>POTTAL_AI</span>
         </div>
         <div style={{ display: "flex", gap: 32 }}>
           <span onClick={() => navigate("/")} style={{ fontSize: 14, color: "#64748b", cursor: "pointer" }}>Accueil</span>
@@ -61,7 +61,7 @@ export default function AboutPage() {
             <p style={{ fontSize: 12, fontWeight: 600, color: "#1d4ed8", textTransform: "uppercase", letterSpacing: 1, margin: "0 0 8px" }}>À propos</p>
             <h1 style={{ fontSize: 32, fontWeight: 700, color: "#0f172a", margin: "0 0 16px", lineHeight: 1.3 }}>Qui sommes-nous ?</h1>
             <p style={{ fontSize: 15, color: "#475569", lineHeight: 1.8, margin: "0 0 14px" }}>
-              GestAssoc est une plateforme de gestion associative développée pour simplifier l'administration des associations. Notre mission est de fournir des outils modernes, accessibles et efficaces pour gérer membres, cotisations et communications.
+              POTTAL_AI est une plateforme de gestion associative développée pour simplifier l'administration des associations. Notre mission est de fournir des outils modernes, accessibles et efficaces pour gérer membres, cotisations et communications.
             </p>
             <p style={{ fontSize: 15, color: "#475569", lineHeight: 1.8, margin: 0 }}>
               Fondée en 2024, notre équipe est composée de développeurs et de professionnels engagés dans la transformation numérique du secteur associatif.
@@ -166,7 +166,7 @@ export default function AboutPage() {
       </div>
 
       <footer style={{ textAlign: "center", padding: "24px", borderTop: "1px solid #e2e8f0", marginTop: 32 }}>
-        <p style={{ fontSize: 13, color: "#94a3b8", margin: 0 }}>© 2026 GestAssoc — Tous droits réservés</p>
+        <p style={{ fontSize: 13, color: "#94a3b8", margin: 0 }}>© 2026 POTTAL_AI — Tous droits réservés</p>
       </footer>
     </div>
   );

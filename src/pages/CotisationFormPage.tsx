@@ -141,6 +141,7 @@ export default function CotisationFormPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
 
+    if (form.statut === 'PAYEE') { toast.error('Utilisez le module Paiements pour solder une cotisation.'); return }
     if (!form.montant || Number(form.montant) <= 0) { toast.error('Le montant est obligatoire et doit être strictement positif'); return }
     if (!form.associationId)                        { toast.error('Veuillez choisir une association'); return }
     if (!form.memberId)                              { toast.error('Veuillez choisir un membre'); return }
@@ -151,7 +152,6 @@ export default function CotisationFormPage() {
     const payload: CotisationInput = {
       montant: Number(form.montant),
       montantPenalite: Number(form.montantPenalite) || 0,
-      referencePaiement: form.referencePaiement || undefined,
       devise: form.devise,
       statut: form.statut,
       associationId: Number(form.associationId),
@@ -257,7 +257,7 @@ export default function CotisationFormPage() {
 
                 <Field label="Référence de paiement">
                   <input style={inputStyle} type="text" placeholder="Ex : VIR-2024-001"
-                    value={form.referencePaiement} onChange={(e) => handleChange('referencePaiement', e.target.value)} />
+                    value={form.referencePaiement} readOnly disabled />
                 </Field>
               </div>
             </div>
@@ -269,7 +269,7 @@ export default function CotisationFormPage() {
                   <SelectWrapper>
                     <select style={selectStyle} value={form.statut}
                       onChange={(e) => handleChange('statut', e.target.value)}>
-                      {STATUTS.map(s => <option key={s.value} value={s.value}>{s.label}</option>)}
+                      {STATUTS.filter(s => s.value !== 'PAYEE' || form.statut === 'PAYEE').map(s => <option key={s.value} value={s.value}>{s.label}</option>)}
                     </select>
                   </SelectWrapper>
                 </Field>

@@ -1,3 +1,4 @@
+
 import api from "./axiosConfig";
 
 const BASE_URL = "/v1/members";
@@ -11,6 +12,7 @@ export interface Member {
   address: string;
   postalAddress?: string | null;
   membershipDate?: string | null;
+  readonly createdAt?: string | null;
   active: boolean;
   associationId: number;
   associationName?: string | null;

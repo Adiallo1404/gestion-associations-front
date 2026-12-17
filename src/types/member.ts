@@ -1,3 +1,4 @@
+
 export interface Member {
   id: number;
 
@@ -10,6 +11,8 @@ export interface Member {
 
   postalAddress?: string | null;
   membershipDate?: string | null;
+
+  readonly createdAt?: string | null;
 
   active: boolean;
 
@@ -49,10 +52,10 @@ export interface UpdateMemberRequest {
 
 // Filter shape for member list queries
 export interface MemberFilter {
-  firstName?: string
-  lastName?: string
-  email?: string
-  phone?: string
-  active?: boolean
-  associationId?: number
+  firstName?: string;
+  lastName?: string;
+  email?: string;
+  phone?: string;
+  active?: boolean;
+  associationId?: number;
 }

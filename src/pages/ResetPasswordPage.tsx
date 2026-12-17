@@ -8,7 +8,7 @@ export default function ResetPasswordPage() {
       <div style={s.card}>
         <div style={s.logo}>
           <div style={s.logoDot}>G</div>
-          <span style={s.logoName}>GestAssoc</span>
+          <span style={s.logoName}>POTTAL_AI</span>
         </div>
 
         <div style={{ textAlign: 'center' }}>

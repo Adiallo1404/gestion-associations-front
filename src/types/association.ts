@@ -1,6 +1,5 @@
 /**
  * Generic shape for Spring Data paginated responses.
- * Reusable across all paginated resources.
  */
 export interface PageResponse<T> {
   content: T[];
@@ -14,29 +13,51 @@ export interface PageResponse<T> {
   numberOfElements?: number;
 }
 
+/**
+ * Association supporting independent and hierarchical organizations.
+ */
 export interface Association {
   id: number;
   name: string;
   description?: string | null;
   city?: string | null;
   dateCreation: string;
+  referenceCurrency?: string | null;
+  parentAssociationId?: number | null;
+  parentAssociationName?: string | null;
 }
 
 /**
- * Payload for create/update operations.
- * Server-managed fields are excluded.
+ * Payload for association creation.
  */
-export type AssociationInput = Omit<Association, "id" | "dateCreation">;
+export interface AssociationCreateInput {
+  name: string;
+  description?: string | null;
+  city?: string | null;
+  referenceCurrency: string;
+  parentAssociationId?: number | null;
+}
+
+/**
+ * Payload for association updates.
+ */
+export interface AssociationInput {
+  name: string;
+  description?: string | null;
+  city?: string | null;
+  referenceCurrency?: string | null;
+  parentAssociationId?: number | null;
+}
 
 /**
  * Query filters for GET /v1/associations.
- * Must stay in sync with the backend filter DTO.
  */
 export interface AssociationFilter {
   name?: string;
   city?: string;
   dateCreationFrom?: string;
   dateCreationTo?: string;
+  parentAssociationId?: number;
 }
 
 export type AssociationPage = PageResponse<Association>;

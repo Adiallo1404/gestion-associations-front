@@ -223,3 +223,7 @@ src
 Frontend & Backend Developer
 
 Focused on building modern, secure and scalable web applications.
+
+## V3 — Test local
+
+Copier `.env.example` vers `.env.local`, vérifier l’URL du backend local et la configuration Keycloak. Démarrer le backend sur la branche Neon de test, actions désactivées et fournisseur email simulé. Exécuter `npm ci`, `npm run build`, puis `npm run dev`. Ne pas déployer sur Vercel avant validation. Les historiques et confirmations sont chargés depuis les endpoints IA de l’association sélectionnée. Le rendu Markdown est volontairement limité et n’interprète pas le HTML. Les tendances historiques fictives ont été retirées ; la visualisation affiche les totaux disponibles.

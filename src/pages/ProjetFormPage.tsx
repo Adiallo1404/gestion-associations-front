@@ -90,6 +90,7 @@ export default function ProjetFormPage() {
   const isEditMode = Boolean(id);
   const projetId = Number(id);
 
+  const [currencyLocked, setCurrencyLocked] = useState(false);
   const [formData, setFormData] = useState<ProjetFormState>(initialFormState);
   const [associations, setAssociations] = useState<Association[]>([]);
   const [members, setMembers] = useState<Member[]>([]);
@@ -140,6 +141,7 @@ export default function ProjetFormPage() {
 
       const projet = await getProjetById(projetId);
 
+      setCurrencyLocked(Boolean(projet.depenses?.length || (projet.totalDepenses ?? 0) > 0));
       setFormData({
         nom: projet.nom,
         description: projet.description ?? "",
@@ -424,7 +426,7 @@ export default function ProjetFormPage() {
                     value={formData.devise}
                     onChange={handleChange}
                     style={styles.select}
-                    disabled={isSubmitting}
+                    disabled={isSubmitting || currencyLocked}
                   >
                     {DEVISES.map((devise) => (
                       <option key={devise.code} value={devise.code}>

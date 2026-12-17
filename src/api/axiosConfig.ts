@@ -1,57 +1,76 @@
 import axios from 'axios'
 import keycloak from './keycloak'
 
-/**
- * Centralized Axios instance used for all HTTP requests to the backend API.
- */
+const TOKEN_MIN_VALIDITY = 30
+
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || '',
+  baseURL:
+    import.meta.env.VITE_API_URL ||
+    (import.meta.env.DEV ? 'http://localhost:8082' : '/'),
   headers: {
     'Content-Type': 'application/json',
   },
 })
 
-/**
- * Request interceptor.
- *
- * Ensures that a valid Keycloak access token is attached to every
- * authenticated request sent to the backend.
- *
- * The token is refreshed automatically if it is close to expiration.
- */
+let logoutInProgress = false
+
+const terminateSession = async (): Promise<void> => {
+  if (logoutInProgress) {
+    return
+  }
+
+  logoutInProgress = true
+
+  try {
+    await keycloak.logout({
+      redirectUri: window.location.origin,
+    })
+  } catch (error) {
+    console.error('Failed to terminate Keycloak session.', error)
+    keycloak.clearToken()
+  } finally {
+    logoutInProgress = false
+  }
+}
+
+// Refresh the access token before authenticated API requests.
 api.interceptors.request.use(
   async (config) => {
-    if (keycloak.authenticated) {
-      try {
-        await keycloak.updateToken(30)
-
-        if (keycloak.token) {
-          config.headers.Authorization = `Bearer ${keycloak.token}`
-        }
-      } catch (error) {
-        console.error('Failed to refresh Keycloak access token.', error)
-      }
+    if (!keycloak.authenticated) {
+      return config
     }
 
-    return config
+    try {
+      await keycloak.updateToken(TOKEN_MIN_VALIDITY)
+
+      if (!keycloak.token) {
+        throw new Error('Keycloak access token is unavailable.')
+      }
+
+      config.headers.Authorization = `Bearer ${keycloak.token}`
+
+      return config
+    } catch (error) {
+      console.error('Failed to refresh Keycloak access token.', error)
+
+      keycloak.clearToken()
+
+      return Promise.reject(error)
+    }
   },
   (error) => Promise.reject(error)
 )
 
-/**
- * Response interceptor.
- *
- * Handles authentication failures globally. If the backend returns
- * HTTP 401 (Unauthorized), the current Keycloak session is terminated
- * and the user is redirected to the authentication page.
- */
+// Handle expired or invalid authenticated sessions.
 api.interceptors.response.use(
   (response) => response,
   async (error) => {
-    if (error.response?.status === 401) {
-      await keycloak.logout({
-        redirectUri: window.location.origin,
-      })
+    if (
+      axios.isAxiosError(error) &&
+      error.response?.status === 401 &&
+      keycloak.authenticated
+    ) {
+      await terminateSession()
     }
 
     return Promise.reject(error)

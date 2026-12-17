@@ -22,7 +22,7 @@ export default function LoginPage() {
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer' }} onClick={() => navigate('/login')}>
           <div style={{ width: 36, height: 36, background: '#1d4ed8', borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontWeight: 700, fontSize: 15 }}>G</div>
-          <span style={{ fontWeight: 700, fontSize: 16, color: '#0f172a' }}>GestAssoc</span>
+          <span style={{ fontWeight: 700, fontSize: 16, color: '#0f172a' }}>POTTAL_AI</span>
         </div>
 
         {!isMobile && (
@@ -57,7 +57,7 @@ export default function LoginPage() {
 
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, marginBottom: 28 }}>
             <div style={{ width: 38, height: 38, background: '#2563eb', borderRadius: 9, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 17, fontWeight: 700, color: '#fff' }}>G</div>
-            <span style={{ fontSize: 18, fontWeight: 700, color: '#0f172a' }}>GestAssoc</span>
+            <span style={{ fontSize: 18, fontWeight: 700, color: '#0f172a' }}>POTTAL_AI</span>
           </div>
 
           <h2 style={{ fontWeight: 700, color: '#0f172a', margin: '0 0 6px', fontSize: isMobile ? 20 : 24 }}>Connexion</h2>
@@ -76,7 +76,7 @@ export default function LoginPage() {
 
       {/* FOOTER */}
       <footer style={{ textAlign: 'center', padding: '16px', borderTop: '1px solid #e2e8f0' }}>
-        <p style={{ fontSize: 13, color: '#94a3b8', margin: 0 }}>© 2026 GestAssoc — Tous droits réservés</p>
+        <p style={{ fontSize: 13, color: '#94a3b8', margin: 0 }}>© 2026 POTTAL_AI — Tous droits réservés</p>
       </footer>
     </div>
   )

@@ -11,7 +11,7 @@ export default function NotFoundPage() {
 
         <div style={s.logo}>
           <div style={s.logoDot}>G</div>
-          <span style={s.logoName}>GestAssoc</span>
+          <span style={s.logoName}>POTTAL_AI</span>
         </div>
 
         <div style={s.code}>404</div>

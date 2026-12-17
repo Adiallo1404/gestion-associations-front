@@ -1,0 +1,1686 @@
+
+/* Dashboard */
+
+.pottal-dashboard {
+  --pottal-primary: #6d28d9;
+  --pottal-navy: #071b38;
+  --pottal-text: #14213d;
+  --pottal-muted: #64748b;
+  --pottal-border: #e2e8f0;
+  color: var(--pottal-text);
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+  letter-spacing: 0;
+  color-scheme: light;
+  background: #f3f5fa;
+}
+
+.pottal-dashboard *,
+.pottal-dashboard *::before,
+.pottal-dashboard *::after {
+  box-sizing: border-box;
+}
+
+.pottal-dashboard main {
+  min-width: 0;
+  background: #f3f5fa;
+}
+
+.pottal-dashboard main > div {
+  min-width: 0;
+}
+
+.pottal-dashboard button,
+.pottal-dashboard input,
+.pottal-dashboard select {
+  font-family: inherit;
+  letter-spacing: 0;
+}
+
+.pottal-dashboard button {
+  transition:
+    background-color 0.18s ease,
+    box-shadow 0.18s ease,
+    transform 0.18s ease;
+}
+
+.pottal-dashboard button:hover {
+  filter: brightness(0.98);
+}
+
+.pottal-dashboard button:focus-visible,
+.pottal-dashboard input:focus-visible,
+.pottal-dashboard select:focus-visible,
+.pottal-ai button:focus-visible {
+  outline: 3px solid #a78bfa;
+  outline-offset: 2px;
+}
+
+.pottal-dashboard svg {
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+.pottal-dashboard small {
+  font-size: 11px;
+  color: #64748b;
+}
+
+/* Sidebar */
+
+.pottal-dashboard aside {
+  background: linear-gradient(
+    180deg,
+    #071b38 0%,
+    #0b1936 65%,
+    #07162e 100%
+  ) !important;
+  scrollbar-width: thin;
+  scrollbar-color: #304466 transparent;
+}
+
+.pottal-dashboard aside::-webkit-scrollbar {
+  width: 4px;
+}
+
+.pottal-dashboard aside::-webkit-scrollbar-thumb {
+  background: #304466;
+  border-radius: 10px;
+}
+
+.pottal-dashboard aside nav {
+  padding: 8px 12px !important;
+}
+
+.pottal-dashboard aside nav > div {
+  margin-bottom: 5px;
+}
+
+.pottal-dashboard aside nav > div > div:first-child {
+  color: #b6c5dc !important;
+  font-size: 11px !important;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+}
+
+.pottal-dashboard aside nav > div > div:not(:first-child) {
+  min-height: 34px;
+  padding: 7px 12px !important;
+  margin-bottom: 2px;
+  border-radius: 7px;
+  transition: background-color 0.18s ease;
+}
+
+.pottal-dashboard aside nav > div > div:not(:first-child):hover {
+  background-color: #ffffff12;
+  color: #ffffff !important;
+}
+
+.pottal-dashboard aside nav svg {
+  width: 18px;
+  height: 18px;
+}
+
+.pottal-dashboard aside button {
+  font-size: 13px;
+}
+
+/* Search */
+
+.pottal-search {
+  position: relative;
+  flex: 1;
+  max-width: 540px;
+  min-width: 160px;
+  margin: 0 20px;
+}
+
+.pottal-search input {
+  width: 100%;
+  height: 40px;
+  padding: 9px 14px 9px 40px;
+  border: 1px solid #dce2ed;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #17233d;
+  font-size: 12px;
+  outline: none;
+  transition: border-color 0.18s ease;
+}
+
+.pottal-search input::placeholder {
+  color: #94a3b8;
+}
+
+.pottal-search input:focus {
+  border-color: #8b5cf6;
+  box-shadow: 0 0 0 3px #8b5cf615;
+}
+
+.pottal-search > svg {
+  position: absolute;
+  top: 50%;
+  left: 13px;
+  transform: translateY(-50%);
+  color: #64748b;
+  pointer-events: none;
+}
+
+.pottal-search-results {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: grid;
+  gap: 3px;
+  max-height: 320px;
+  overflow-y: auto;
+  padding: 7px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 12px 30px #17255420;
+}
+
+.pottal-search-results button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  text-align: left;
+  background: #ffffff;
+  color: #334155;
+  border: 0;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.pottal-search-results button:hover {
+  background: #f3efff;
+  color: #6d28d9;
+}
+
+.pottal-search-results span {
+  padding: 10px;
+  color: #64748b;
+}
+
+/* Hero banner */
+
+.pottal-hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 24px;
+  min-height: 155px;
+  padding: 22px 26px;
+  margin: 0 0 14px;
+  overflow: hidden;
+  border-radius: 14px;
+  color: #ffffff;
+  background:
+    radial-gradient(
+      ellipse at 95% 100%,
+      #0891b2 0%,
+      transparent 55%
+    ),
+    linear-gradient(
+      115deg,
+      #071b38 0%,
+      #073b65 55%,
+      #155e75 100%
+    );
+  box-shadow: 0 5px 16px #0f274b15;
+}
+
+.pottal-hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -40px;
+  bottom: -100px;
+  width: 230px;
+  height: 125px;
+  background: #fbbf24;
+  border-radius: 50%;
+  transform: rotate(12deg);
+}
+
+.pottal-hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: -80px;
+  bottom: -130px;
+  width: 520px;
+  height: 160px;
+  background: #22d3ee;
+  opacity: 0.24;
+  border-radius: 50%;
+  transform: rotate(-12deg);
+}
+
+.pottal-hero-logo {
+  display: block;
+  width: 82px;
+  height: 82px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 4px 12px #22d3ee30);
+}
+
+.pottal-hero h1 {
+  margin: 4px 0 6px;
+  color: #ffffff;
+  font-size: clamp(28px, 2.8vw, 42px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -1px;
+}
+
+.pottal-hero h1 span {
+  color: #22d3ee;
+}
+
+.pottal-hero p {
+  margin: 4px 0 7px;
+  color: #ffffff;
+  font-size: clamp(13px, 1.2vw, 18px);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.pottal-hero small {
+  display: block;
+  max-width: 380px;
+  color: #cbdff5;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.pottal-eyebrow {
+  display: block;
+  color: #b6d5f3;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+}
+
+.pottal-benefits {
+  display: grid;
+  gap: 7px;
+  flex-shrink: 0;
+  list-style: none;
+  padding: 0 0 0 24px;
+  margin: 0 0 0 auto;
+  border-left: 1px solid #ffffff30;
+  font-size: 12px;
+}
+
+.pottal-benefits li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.pottal-benefits li::before {
+  content: "✓";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: #22d3ee;
+  color: #083344;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.pottal-hero-action {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.pottal-hero-action img {
+  width: 110px;
+  height: 110px;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 12px #02061730);
+}
+
+.pottal-hero button,
+.pottal-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 15px;
+  border: 0;
+  border-radius: 8px;
+  background: linear-gradient(110deg, #7c3aed, #5b21b6);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.pottal-hero button {
+  background: #ffffff;
+  color: #123b65;
+  white-space: nowrap;
+}
+
+.pottal-primary:hover {
+  box-shadow: 0 5px 15px #7c3aed35;
+}
+
+/* Statistics */
+
+.pottal-stat,
+.pottal-stat-card,
+.pottal-kpi-card {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px #0f172a06;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.pottal-stat:hover,
+.pottal-stat-card:hover,
+.pottal-kpi-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px #0f172a0d;
+}
+
+.pottal-stat-icon,
+.pottal-kpi-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+}
+
+.pottal-stat-icon svg,
+.pottal-kpi-icon svg {
+  width: 26px;
+  height: 26px;
+}
+
+/* Dashboard panels */
+
+.pottal-card,
+.pottal-panel {
+  min-width: 0;
+  padding: 14px;
+  background: #ffffff;
+  border: 1px solid #e3e7ef;
+  border-radius: 12px;
+  box-shadow: 0 2px 5px #0f172a06;
+}
+
+.pottal-card-header,
+.pottal-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.pottal-card-title,
+.pottal-panel-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: #14213d;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.pottal-card-title svg,
+.pottal-panel-title svg {
+  color: #6d28d9;
+}
+
+.pottal-dashboard select {
+  max-width: 150px;
+  padding: 7px 10px;
+  border: 1px solid #dce2ed;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #334155;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.pottal-dashboard canvas {
+  max-width: 100%;
+}
+
+.pottal-chart-legend,
+.pottal-donut-legend {
+  display: grid;
+  gap: 7px;
+  font-size: 11px;
+  color: #475569;
+}
+
+.pottal-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.pottal-legend-item strong {
+  margin-left: auto;
+  color: #0f172a;
+}
+
+/* AI assistant card */
+
+.pottal-ai-card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  min-height: 210px;
+  overflow: hidden;
+  padding: 16px;
+  border: 1px solid #e6dcf8;
+  border-radius: 12px;
+  background: linear-gradient(
+    135deg,
+    #faf7ff 0%,
+    #f5efff 60%,
+    #fff4e6 100%
+  );
+  box-shadow: 0 2px 6px #4c1d9508;
+}
+
+.pottal-ai-card::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -55px;
+  right: -55px;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: #c4b5fd;
+  opacity: 0.2;
+}
+
+.pottal-ai-card img {
+  position: absolute;
+  top: 12px;
+  right: 10px;
+  width: 88px;
+  height: 88px;
+  object-fit: contain;
+  float: none;
+}
+
+.pottal-ai-card h2 {
+  max-width: calc(100% - 85px);
+  margin: 0 0 3px;
+  color: #5b21b6;
+  font-size: 23px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+}
+
+.pottal-ai-card > strong {
+  max-width: calc(100% - 75px);
+  color: #312e81;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.pottal-ai-card p {
+  position: relative;
+  margin: 18px 0 14px;
+  color: #475569;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.pottal-ai-card .pottal-primary {
+  position: relative;
+  margin-top: auto;
+  min-height: 38px;
+}
+
+/* Recent activity */
+
+.pottal-activity {
+  min-width: 0;
+  background: #ffffff;
+}
+
+.pottal-notification {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 2px;
+  border-bottom: 1px solid #edf0f7;
+  font-size: 12px;
+}
+
+.pottal-notification:last-child {
+  border-bottom: 0;
+}
+
+.pottal-notification strong {
+  color: #334155;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.pottal-notification span {
+  flex-shrink: 0;
+  color: #94a3b8;
+  font-size: 10px;
+}
+
+/* Tables */
+
+.pottal-dashboard main table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.pottal-dashboard main th {
+  font-size: 10px !important;
+  letter-spacing: 0.3px;
+}
+
+.pottal-dashboard main td {
+  padding-top: 7px !important;
+  padding-bottom: 7px !important;
+  font-size: 12px !important;
+  overflow-wrap: anywhere;
+}
+
+.pottal-dashboard tbody tr {
+  transition: background-color 0.15s ease;
+}
+
+.pottal-dashboard tbody tr:hover {
+  background: #f8faff;
+}
+
+/* Quick actions */
+
+.pottal-quick-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.pottal-quick-action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 66px;
+  padding: 9px 5px;
+  border: 1px solid #e5e7eb;
+  border-radius: 9px;
+  background: #f5f3ff;
+  color: #334155;
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+}
+
+.pottal-quick-action svg {
+  width: 23px;
+  height: 23px;
+  color: #6d28d9;
+}
+
+.pottal-quick-action:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px #33415512;
+}
+
+.pottal-quick-action:nth-child(3n + 1) {
+  background: #eaf5ff;
+}
+
+.pottal-quick-action:nth-child(3n + 1) svg {
+  color: #2563eb;
+}
+
+.pottal-quick-action:nth-child(3n + 2) {
+  background: #f3edff;
+}
+
+.pottal-quick-action:nth-child(3n + 3) {
+  background: #fff6e5;
+}
+
+.pottal-quick-action:nth-child(3n + 3) svg {
+  color: #d97706;
+}
+
+/* Projects */
+
+.pottal-project {
+  min-width: 0;
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 11px !important;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.pottal-project:hover {
+  transform: translateY(-3px);
+  border-color: #c4b5fd !important;
+  box-shadow: 0 8px 22px #17255412;
+}
+
+.pottal-project > div {
+  flex-wrap: wrap;
+}
+
+.pottal-budget {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0;
+  color: #475569;
+  font-size: 11px;
+}
+
+.pottal-budget > span:first-child strong {
+  color: #15803d;
+}
+
+.pottal-ring {
+  display: grid;
+  place-items: center;
+  width: 57px;
+  height: 57px;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+.pottal-ring strong {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  background: #ffffff;
+  border-radius: 50%;
+  color: #0f172a;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+/* AI conversation workspace */
+
+.pottal-ai {
+  --ai-accent: #5145cd;
+  --ai-text: #17233d;
+  --ai-muted: #64748b;
+  --ai-border: #e2e8f0;
+  --ai-content-width: 880px;
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+  background: #f7f8fc;
+  color: var(--ai-text);
+  font: 15px/1.65 "Inter", "Segoe UI", system-ui, sans-serif;
+  color-scheme: light;
+}
+
+.pottal-ai *,
+.pottal-ai *::before,
+.pottal-ai *::after {
+  box-sizing: border-box;
+}
+
+html:has(.pottal-ai),
+body:has(.pottal-ai) {
+  overflow: hidden;
+}
+
+.pottal-ai aside {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: #101936;
+  color: #e0e7ff;
+}
+
+.ai-sidebar-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+  padding: 24px 18px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.ai-sidebar-content > * { flex-shrink: 0; }
+
+.pottal-ai .ai-sidebar-toggle { display: none; }
+
+.pottal-ai aside h2,
+.pottal-ai aside h3 {
+  margin: 8px 0;
+  color: #fff;
+}
+
+.pottal-ai aside a { color: #c7d2fe; }
+
+.pottal-ai button,
+.pottal-ai select,
+.pottal-ai input {
+  padding: 10px 12px;
+  border: 1px solid #dce1ed;
+  border-radius: 9px;
+  font: inherit;
+}
+
+.pottal-ai button {
+  background: #fff;
+  color: #3730a3;
+  cursor: pointer;
+}
+
+.pottal-ai button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pottal-ai aside button {
+  background: #202b4d;
+  color: #fff;
+  border-color: #344166;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.pottal-ai aside button.selected { background: var(--ai-accent); }
+
+.pottal-ai .ai-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  padding: 0;
+}
+
+/* Compact top bar and conversation options */
+
+.pottal-ai .ai-header {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  gap: 16px;
+  min-width: 0;
+  min-height: 64px;
+  padding: 10px clamp(16px, 3vw, 36px);
+  border-bottom: 1px solid var(--ai-border);
+  background: #fff;
+}
+
+.ai-header-brand,
+.ai-thread-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.ai-brand-mark,
+.ai-message-mark {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(145deg, #4078dc, #6d28d9);
+  color: #fff;
+  font-size: 21px;
+}
+
+.ai-header-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.35;
+}
+
+.ai-header-copy strong { font-size: 17px; }
+.ai-header-copy small {
+  color: var(--ai-muted);
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ai-thread-title {
+  max-width: 230px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ai-muted);
+  font-size: 13px;
+}
+
+.ai-thread-options { flex-shrink: 0; }
+.ai-thread-options summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 7px 11px;
+  border: 1px solid var(--ai-border);
+  border-radius: 8px;
+  color: var(--ai-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ai-thread-options summary::-webkit-details-marker { display: none; }
+
+.ai-thread-panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: clamp(12px, 3vw, 36px);
+  z-index: 5;
+  width: min(320px, calc(100% - 24px));
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  background: #fff;
+  border: 1px solid var(--ai-border);
+  border-radius: 12px;
+  box-shadow: 0 12px 30px #17233d18;
+  font-size: 13px;
+}
+
+.ai-thread-panel label { font-weight: 600; }
+.ai-thread-panel input { width: 100%; min-width: 0; }
+.ai-thread-panel button { text-align: left; }
+
+/* Only the message history scrolls. */
+
+.ai-workspace {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.ai-conversation-frame {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+}
+
+.ai-conversation {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  padding: 28px clamp(14px, 4vw, 46px) 36px;
+}
+
+.ai-conversation:focus-visible { outline-offset: -3px; }
+
+.ai-messages,
+.ai-confirmations {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  max-width: var(--ai-content-width);
+  min-width: 0;
+  margin: 0 auto;
+}
+
+.ai-messages > * { flex-shrink: 0; }
+
+.ai-user,
+.ai-assistant {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.ai-user {
+  align-self: flex-end;
+  max-width: min(82%, 660px);
+  padding: 10px 16px;
+  border: 1px solid #e4dff8;
+  border-radius: 14px 14px 4px 14px;
+  background: #eeeafb;
+  color: #242046;
+}
+
+.ai-assistant {
+  align-self: flex-start;
+  width: 100%;
+  padding: 2px 0 8px;
+  background: transparent;
+  border: 0;
+  color: var(--ai-text);
+}
+
+.ai-message-author {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  color: #4338a3;
+  font-size: 13px;
+}
+
+.ai-message-mark {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  font-size: 14px;
+}
+
+.ai-assistant p,
+.ai-user p {
+  margin: 8px 0;
+  white-space: pre-wrap;
+}
+
+.ai-user > :first-child { margin-top: 0; }
+.ai-user > :last-child { margin-bottom: 0; }
+
+.ai-assistant h3 { margin: 18px 0 6px; font-size: 17px; }
+.ai-assistant ul,
+.ai-assistant ol,
+.ai-user ul,
+.ai-user ol { margin: 8px 0; padding-left: 24px; }
+.ai-assistant li,
+.ai-user li { margin: 4px 0; }
+
+.ai-table {
+  max-width: 100%;
+  margin: 14px 0;
+  overflow-x: auto;
+  border: 1px solid var(--ai-border);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.ai-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.ai-table td,
+.ai-table th {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--ai-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.ai-table th { background: #f0eef9; color: #332d68; }
+.ai-table tbody tr:last-child td { border-bottom: 0; }
+.ai-table tbody tr:nth-child(even) { background: #fafbfe; }
+
+.pottal-ai pre {
+  padding: 12px;
+  border-radius: 8px;
+  background: #eef2ff;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.ai-processing {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  color: var(--ai-muted);
+  font-size: 13px;
+}
+
+.ai-loading-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--ai-accent);
+  animation: ai-pulse 1.25s ease-in-out infinite;
+}
+
+@keyframes ai-pulse {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+
+.pottal-ai .ai-scroll-latest {
+  position: absolute;
+  right: max(24px, calc((100% - var(--ai-content-width)) / 2));
+  bottom: 12px;
+  z-index: 2;
+  padding: 7px 12px;
+  border-radius: 10px;
+  box-shadow: 0 3px 14px #17233d18;
+  background: #fff;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Composer remains visible at the bottom of an active chat. */
+
+.ai-composer {
+  flex-shrink: 0;
+  width: min(calc(100% - 32px), var(--ai-content-width));
+  margin: 0 auto;
+  padding: 8px 0 12px;
+}
+
+.pottal-ai .ai-composer-form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px 10px;
+  border: 1px solid #d7dce8;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 4px 14px #17233d0b;
+}
+
+.pottal-ai .ai-composer-form:focus-within {
+  border-color: #9688e0;
+  box-shadow: 0 0 0 3px #5145cd12;
+}
+
+.pottal-ai .ai-composer-form textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  max-height: 168px;
+  overflow-y: auto;
+  padding: 9px 2px;
+  border: 0;
+  outline: 0;
+  resize: none;
+  background: #fff;
+  color: var(--ai-text);
+  font: inherit;
+  line-height: 1.5;
+}
+
+.pottal-ai textarea::placeholder { color: #8793a7; }
+
+.ai-composer-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ai-keyboard-hint { color: var(--ai-muted); font-size: 11px; }
+
+.pottal-ai .ai-send {
+  flex-shrink: 0;
+  min-height: 38px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--ai-accent);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pottal-ai .ai-send:not(:disabled):hover { background: #4236b5; }
+
+.ai-disclaimer {
+  display: block;
+  padding-top: 7px;
+  color: var(--ai-muted);
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.ai-error {
+  max-height: 88px;
+  margin-bottom: 8px;
+  padding: 9px 12px;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  border: 1px solid #fed7aa;
+  border-radius: 8px;
+  background: #fff7ed;
+  color: #9a3412;
+  font-size: 13px;
+}
+
+/* Welcome and input share one compact, centered starting area. */
+
+.ai-workspace.is-empty { overflow-y: auto; }
+.ai-workspace.is-empty .ai-conversation-frame { display: none; }
+.ai-workspace.is-empty .ai-composer {
+  margin: auto;
+  padding-block: 20px;
+}
+
+.ai-welcome {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 18px;
+  text-align: center;
+}
+
+.pottal-orb {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #38bdf8, #6d28d9);
+  box-shadow: 0 8px 24px #818cf840;
+  color: #fff;
+  font-size: 36px;
+}
+
+.ai-welcome h1 {
+  margin: 0;
+  color: var(--ai-text);
+  font-size: clamp(23px, 3vw, 32px);
+  letter-spacing: -0.5px;
+  line-height: 1.25;
+}
+
+.ai-welcome p { margin: 0; color: var(--ai-muted); font-size: 14px; }
+
+.ai-welcome-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.pottal-ai .ai-welcome .ai-suggestion {
+  padding: 8px 12px;
+  color: #4338a3;
+  border: 1px solid #e1dcf5;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 12px;
+}
+
+.pottal-ai .ai-welcome .ai-suggestion:not(:disabled):hover { background: #f0edff; }
+
+.ai-confirmations { gap: 12px; margin-top: 18px; }
+.ai-confirmations article {
+  padding: 14px;
+  border: 1px solid #fed7aa;
+  border-radius: 10px;
+  background: #fff7ed;
+  overflow-wrap: anywhere;
+}
+
+.ai-confirmations h3 { margin: 0; font-size: 15px; }
+.ai-confirmations button { margin: 8px 8px 0 0; }
+
+/* Responsive layout */
+
+@media (min-width: 1600px) {
+  .pottal-hero {
+    gap: 30px;
+    padding: 24px 32px;
+  }
+
+  .pottal-hero-logo {
+    width: 94px;
+    height: 94px;
+  }
+
+  .pottal-hero-action img {
+    width: 125px;
+    height: 125px;
+  }
+}
+
+@media (max-width: 1400px) {
+  .pottal-hero {
+    gap: 16px;
+    padding: 18px;
+  }
+
+  .pottal-hero-logo {
+    width: 64px;
+    height: 64px;
+  }
+
+  .pottal-benefits {
+    padding-left: 15px;
+    font-size: 11px;
+  }
+
+  .pottal-search {
+    max-width: 340px;
+    margin: 0 12px;
+  }
+
+  .pottal-hero-action img {
+    width: 85px;
+    height: 85px;
+  }
+}
+
+@media (max-width: 1200px) {
+  .pottal-hero {
+    flex-wrap: wrap;
+  }
+
+  .pottal-benefits {
+    order: 4;
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0;
+    padding: 12px 0 0;
+    border-left: 0;
+    border-top: 1px solid #ffffff25;
+  }
+
+  .pottal-search {
+    max-width: 260px;
+  }
+}
+
+@media (max-width: 900px) {
+  .pottal-search {
+    min-width: 100px;
+    margin: 0 8px;
+  }
+
+  .pottal-hero h1 {
+    font-size: 30px;
+  }
+
+  .pottal-ai-card {
+    min-height: 200px;
+  }
+}
+
+@media (max-width: 760px) {
+  .pottal-ai {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .pottal-ai .ai-sidebar-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 6px 12px;
+    padding: 7px 10px;
+    font-size: 13px;
+  }
+
+  .ai-sidebar-content {
+    display: none;
+    max-height: min(30vh, 235px);
+    max-height: min(30dvh, 235px);
+    padding: 12px;
+    gap: 8px;
+  }
+
+  .ai-sidebar-content.is-open { display: flex; }
+
+  .pottal-ai .ai-header { min-height: 50px; padding: 7px 12px; gap: 8px; }
+  .ai-brand-mark { width: 29px; height: 29px; font-size: 17px; }
+  .ai-header-copy strong { font-size: 15px; }
+  .ai-thread-title { display: none; }
+
+  .ai-conversation { padding: 16px 12px 22px; }
+  .ai-messages { gap: 20px; font-size: 14px; }
+  .ai-user { max-width: 92%; padding: 8px 12px; }
+  .ai-composer { width: calc(100% - 20px); padding: 6px 0 8px; }
+  .pottal-ai .ai-composer-form { padding: 8px 10px; }
+  .pottal-ai .ai-composer-form textarea { max-height: 120px; }
+  .ai-keyboard-hint { display: none; }
+  .ai-composer-actions { justify-content: flex-end; }
+  .ai-disclaimer { font-size: 10px; }
+  .ai-welcome { gap: 8px; margin-bottom: 14px; }
+  .pottal-orb { width: 50px; height: 50px; border-radius: 15px; font-size: 28px; }
+  .ai-welcome h1 { font-size: 22px; }
+  .ai-welcome p { font-size: 12px; }
+  .ai-welcome-suggestions { gap: 6px; }
+  .pottal-ai .ai-welcome .ai-suggestion { padding: 6px 9px; }
+  .pottal-ai .ai-scroll-latest { right: 12px; bottom: 8px; }
+}
+
+@media (max-width: 700px) {
+  .pottal-dashboard {
+    font-size: 12px;
+  }
+
+  .pottal-hero {
+    min-height: auto;
+    gap: 12px;
+    padding: 18px;
+  }
+
+  .pottal-hero-logo {
+    width: 52px;
+    height: 52px;
+  }
+
+  .pottal-hero h1 {
+    font-size: 28px;
+  }
+
+  .pottal-hero p {
+    font-size: 13px;
+  }
+
+  .pottal-hero small {
+    font-size: 10px;
+  }
+
+  .pottal-eyebrow {
+    font-size: 8px;
+    letter-spacing: 0.8px;
+  }
+
+  .pottal-benefits {
+    grid-template-columns: 1fr;
+    font-size: 11px;
+  }
+
+  .pottal-hero-action {
+    order: 5;
+    width: 100%;
+    margin: 4px 0 0;
+  }
+
+  .pottal-hero-action img {
+    display: none;
+  }
+
+  .pottal-hero-action button {
+    width: 100%;
+  }
+
+  .pottal-search {
+    display: none;
+  }
+
+  .pottal-card,
+  .pottal-panel {
+    padding: 12px;
+  }
+
+  .pottal-ai-card {
+    min-height: 190px;
+  }
+
+  .pottal-quick-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pottal-dashboard main td {
+    font-size: 11px !important;
+  }
+
+  .pottal-project {
+    padding: 12px !important;
+  }
+
+  .pottal-notification {
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pottal-dashboard *,
+  .pottal-ai * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Compact dashboard layout */
+.pottal-dashboard aside nav {padding: 4px 10px !important;}
+.pottal-dashboard aside nav > div {margin-bottom: 2px;}
+.pottal-dashboard aside nav > div > div:not(:first-child) {min-height: 28px; padding: 4px 9px !important; margin-bottom: 1px; color: #dce6f6;}
+.pottal-dashboard aside nav svg {width: 16px; height: 16px;}
+.pottal-dashboard aside nav > div > div:not(:first-child):hover {background-color:#ffffff20;}
+.pottal-hero.pottal-hero-v3 {min-height: 138px; padding: 12px 18px; gap: 15px; margin-bottom: 10px; flex-wrap: nowrap;}
+.pottal-hero-v3 .pottal-hero-logo {width: 65px; height:65px;}
+.pottal-hero-v3 h1 {font-size: clamp(24px,2.4vw,36px);}
+.pottal-hero-v3 small {display:none;}
+.pottal-hero-v3 .pottal-benefits {width:auto; order:0; grid-template-columns:1fr; border-top:0; border-left:1px solid #ffffff30; padding:0 0 0 14px; margin:0; gap:4px; font-size:11px;}
+.pottal-hero-v3 .pottal-hero-action {align-self:stretch; flex:1; min-width: 180px; max-width: 43%; margin:-12px -18px -12px 0; overflow:hidden; justify-content:flex-end; padding:8px;}
+.pottal-hero-v3 .pottal-hero-action img {position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:none;}
+.pottal-hero-v3 .pottal-hero-action button {position:relative; font-size:10px; padding:5px 9px; background:#ffffffed;}
+.pottal-dashboard .pottal-stat {display:flex; align-items:center; gap:10px; min-height:88px; padding:10px !important;}
+.pottal-dashboard .pottal-stat > div:first-child {display:none;}
+.pottal-dashboard .pottal-stat-icon {width:46px; height:46px; margin:0 !important; align-items:center !important; justify-content:center !important;}
+.pottal-dashboard .pottal-stat-icon > div {width:46px !important; height:46px !important; border-radius:50% !important;}
+.pottal-stat-copy {min-width:0;}
+.pottal-stat-copy > div:nth-child(2) {font-size:12px !important; margin-top:3px !important;}
+.pottal-ai-card {min-height: 185px; padding:12px; background:linear-gradient(120deg,#faf5ff,#fff4e5);}
+.pottal-ai-card img {top:auto; bottom:0; right:0; width:43%; height:72%; object-fit:cover; object-position:right bottom; border-radius:10px 0 0 0;}
+.pottal-ai-card h2 {max-width:100%; font-size:22px;}
+.pottal-ai-card > strong {max-width:100%;}
+.pottal-ai-card p {max-width:56%; margin:8px 0; font-size:11px; line-height:1.4;}
+.pottal-ai-card .pottal-primary {min-height:32px; padding:7px 10px; font-size:11px;}
+.pottal-dashboard .pottal-quick-action {min-height:55px; padding:6px;}
+.pottal-dashboard main td {padding-top:6px !important; padding-bottom:6px !important; font-size:12px !important;}
+@media(max-width:1100px){.pottal-hero-v3 .pottal-benefits{display:none;}.pottal-dashboard .pottal-stat{gap:6px;}}
+@media(max-width:700px){.pottal-hero.pottal-hero-v3{flex-wrap:wrap;}.pottal-hero-v3 .pottal-hero-action{max-width:100%;min-width:0; margin:0;flex-basis:100%;padding:0;}.pottal-hero-v3 .pottal-hero-action img{display:none;}.pottal-hero-v3 .pottal-benefits{display:grid;grid-template-columns:1fr; width:100%;border:0;padding:0;}.pottal-dashboard .pottal-stat-icon{width:34px;height:34px;}.pottal-dashboard .pottal-stat-icon > div{width:34px !important;height:34px !important;}}
+
+/* Community illustration and assistant mascot */
+.pottal-hero-v3 .pottal-hero-action {min-width:0; max-width:43%;}
+.pottal-hero-v3 .pottal-hero-action img {object-position:right center; mask-image:linear-gradient(to right,transparent,#000 20%);}
+.pottal-ai-card img {top:14px; bottom:auto; right:12px; width: min(32%, 110px); height:auto; aspect-ratio:1; object-fit:contain; border-radius:0;}
+.pottal-ai-card h2,.pottal-ai-card > strong,.pottal-ai-card p {max-width:65%;}
+@media(max-width:700px){.pottal-hero-v3 .pottal-hero-action{max-width:100%;}}
+
+/* Dedicated assistant area in the hero */
+.pottal-hero-v3 .pottal-hero-action {
+  flex: 1 1 240px;
+  max-width: none;
+  min-width: 0;
+  margin: -12px 0;
+}
+.pottal-hero-v3 .pottal-hero-assistant {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 0 0 235px;
+  align-self: stretch;
+  padding: 10px 0 10px 14px;
+  border: 0;
+  border-left: 1px solid #a5e6f566;
+  border-radius: 0;
+  background: linear-gradient(110deg, #082a49, #0b3854);
+  color: #fff;
+  text-align: left;
+  white-space: normal;
+  box-shadow: none;
+}
+.pottal-hero-assistant > img {
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
+  object-fit: contain;
+  transition: transform .18s ease;
+}
+.pottal-hero-assistant:hover > img { transform: scale(1.08); }
+.pottal-hero-assistant-copy { display: grid; gap: 4px; min-width: 0; }
+.pottal-hero-assistant-copy > strong { color: #67e8f9; font-size: 19px; line-height: 1.15; }
+.pottal-hero-assistant-copy > span { color: #fff; font-size: 11px; font-weight: 650; }
+.pottal-hero-v3 .pottal-hero-assistant-copy > small { display: block; color: #dbeafe; font-size: 10px; font-weight: 400; line-height: 1.4; }
+@media (max-width: 1100px) {
+  .pottal-hero-v3 .pottal-hero-assistant { flex-basis: 210px; }
+}
+@media (max-width: 700px) {
+  .pottal-hero-v3 .pottal-hero-action { display: none; }
+  .pottal-hero-v3 .pottal-hero-assistant { flex: 1 0 100%; border-left: 0; border-top: 1px solid #a5e6f566; padding: 12px; border-radius: 8px; }
+}
+
+/* Dashboard readability and responsive refinements */
+.pottal-dashboard main th { color: #64748b !important; font-size: 11px !important; }
+.pottal-dashboard main td button, .pottal-dashboard main td > span { white-space: nowrap; overflow-wrap: normal; }
+.pottal-dashboard .pottal-quick-action { font-size: 12px; min-height: 60px; overflow-wrap: anywhere; }
+.pottal-ai-card p { font-size: 13px; line-height: 1.55; }
+.pottal-ai-card > strong { font-size: 13px; }
+.pottal-ai-card .pottal-primary { font-size: 12px; min-height: 38px; max-width: 100%; }
+.pottal-notification span { color: #64748b; font-size: 11px; }
+.pottal-project { padding: 14px !important; gap: 9px !important; }
+.pottal-project > div:first-child { min-height: 42px; }
+.pottal-project > div:has(> .pottal-budget) { margin-top: auto; }
+.pottal-project > div:last-child { color: #64748b !important; }
+.pottal-budget { font-size: 12px; gap: 6px; }
+.pottal-budget > span:first-child strong { color: inherit; }
+.pottal-ring { width: 52px; height: 52px; }
+.pottal-ring strong { width: 39px; height: 39px; }
+@media (max-width: 700px) {
+  .pottal-dashboard main td { font-size: 11px !important; }
+  .pottal-dashboard .pottal-stat { flex-wrap: wrap; }
+  .pottal-project > div:first-child { min-height: 0; }
+  .pottal-ai-card p { max-width: 65%; }
+  .pottal-notification { flex-wrap: wrap; }
+}
+
+/* Spacious dashboard layout */
+.pottal-dashboard aside nav { padding: 12px !important; }
+.pottal-dashboard aside nav > div { margin-bottom: 12px; }
+.pottal-dashboard aside nav > div > div:first-child { color: #b4c4df !important; font-size: 11px !important; padding-bottom: 7px; }
+.pottal-dashboard aside nav > div > div:not(:first-child) { min-height: 39px; padding: 8px 10px !important; font-size: 14px !important; }
+.pottal-dashboard aside nav svg { width: 19px; height: 19px; }
+.pottal-hero.pottal-hero-v3 { min-height: 240px; padding: 20px; gap: 16px; margin-bottom: 18px; }
+.pottal-hero-v3 .pottal-hero-action { margin: -20px 0; min-height: 240px; }
+.pottal-hero-v3 .pottal-hero-action img { object-fit: contain; object-position: center bottom; mask-image: none; }
+.pottal-hero-v3 .pottal-hero-logo { width: 76px; height: 76px; }
+.pottal-hero-v3 .pottal-benefits { font-size: 12px; gap: 9px; }
+.pottal-hero-v3 .pottal-hero-assistant { flex-basis: 240px; }
+.pottal-dashboard .pottal-stat { min-height: 112px; padding: 14px !important; }
+.pottal-stat-copy > div:nth-child(2) { font-size: 14px !important; }
+.pottal-dashboard main td { padding: 10px 6px !important; font-size: 13px !important; }
+.pottal-dashboard main th { font-size: 12px !important; }
+.pottal-dashboard .pottal-quick-action { min-height: 86px; font-size: 13px; }
+.pottal-ai-card { padding: 20px; min-height: 300px; }
+.pottal-ai-card h2 { font-size: 26px; }
+.pottal-ai-card img { width: min(30%, 120px); }
+.pottal-ai-card p { font-size: 14px; margin: 18px 0; }
+.pottal-ai-card .pottal-primary { min-height: 44px; font-size: 13px; }
+.pottal-project { min-height: 220px; padding: 18px !important; }
+.pottal-budget { font-size: 13px; }
+@media (max-width: 1200px) { .pottal-hero-v3 .pottal-benefits { display: none; } }
+@media (max-width: 700px) { .pottal-hero.pottal-hero-v3 { flex-wrap: wrap; min-height: auto; } .pottal-hero-v3 .pottal-hero-action { display: block; flex: 1 0 100%; min-height: 180px; margin: 0; } .pottal-hero-v3 .pottal-hero-action img { display: block; } .pottal-hero-v3 .pottal-hero-assistant { flex: 1 0 100%; } .pottal-dashboard main td { font-size: 12px !important; padding: 7px 3px !important; } .pottal-dashboard .pottal-stat { padding: 10px !important; } }
+
+/* Recent projects: financial details and consistent card alignment */
+.pottal-dashboard .pottal-project { gap: 12px !important; min-height: 270px; }
+.pottal-dashboard .pottal-project > div:first-child { min-height: 44px; }
+.pottal-dashboard .pottal-project-manager { display: flex; align-items: center; gap: 6px; min-height: 36px; }
+.pottal-dashboard .pottal-project-manager svg { width: 15px; height: 15px; }
+.pottal-dashboard .pottal-project-finances { display: grid; gap: 9px; margin-bottom: 8px; }
+.pottal-dashboard .pottal-project-money,
+.pottal-dashboard .pottal-project-consumption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 10px; font-size: 12px; }
+.pottal-dashboard .pottal-project-money strong { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.pottal-dashboard .pottal-project-consumption { margin-top: 5px; }
+.pottal-dashboard .pottal-project-alert { color: #b91c1c; font-size: 12px; font-weight: 600; }
+
+/* Enhanced AI assistant card */
+.pottal-dashboard .pottal-ai-card.pottal-ai-card-enhanced {
+  display:flex; flex-direction:column; align-items:stretch; gap:12px;
+  min-width:0; min-height:340px; padding:18px; border:1px solid #e6dcf8;
+  border-radius:12px; background:linear-gradient(135deg,#faf7ff,#f5efff 60%,#fff4e6);
+}
+.pottal-dashboard .pottal-ai-card-enhanced .pottal-ai-card-header {display:flex;align-items:flex-start;justify-content:space-between;gap:12px;}
+.pottal-dashboard .pottal-ai-card-enhanced .pottal-ai-card-heading {flex:1;min-width:0;}
+.pottal-dashboard .pottal-ai-card-enhanced h2 {max-width:100%;margin:0 0 6px;color:#6d28d9;font-size:24px;font-weight:800;}
+.pottal-dashboard .pottal-ai-card-enhanced .pottal-ai-card-heading > strong {display:block;max-width:100%;color:#312e81;font-size:14px;}
+.pottal-dashboard .pottal-ai-card-enhanced .pottal-ai-card-heading > p {max-width:100%;margin:6px 0 0;color:#64748b;font-size:12px;line-height:1.5;}
+.pottal-dashboard .pottal-ai-card-enhanced .pottal-ai-card-header > img {position:static;width:72px;height:72px;flex-shrink:0;object-fit:contain;}
+.pottal-dashboard .pottal-ai-card-enhanced .pottal-ai-suggestions {display:flex;flex-direction:column;gap:8px;}
+.pottal-dashboard .pottal-ai-card-enhanced .pottal-ai-suggestions-title {color:#64748b;font-size:12px;font-weight:600;}
+.pottal-dashboard .pottal-ai-card-enhanced .pottal-ai-suggestion {display:flex;align-items:center;gap:9px;width:100%;min-height:40px;margin:0;padding:9px 10px;border:1px solid #e5def3;border-radius:8px;background:#ffffffdf;color:#334155;text-align:left;font:500 12px/1.4 Inter,'Segoe UI',sans-serif;cursor:pointer;transition:background .18s,border-color .18s;}
+.pottal-dashboard .pottal-ai-card-enhanced .pottal-ai-suggestion:hover {background:#fff;border-color:#a78bfa;color:#6d28d9;}
+.pottal-dashboard .pottal-ai-card-enhanced button:focus-visible {outline:2px solid #7c3aed;outline-offset:2px;}
+.pottal-dashboard .pottal-ai-card-enhanced .pottal-ai-suggestion-icon {display:flex;flex-shrink:0;color:#7c3aed;}
+.pottal-dashboard .pottal-ai-card-enhanced .pottal-ai-suggestion-icon svg {width:18px;height:18px;}
+.pottal-dashboard .pottal-ai-card-enhanced .pottal-ai-suggestion-label {flex:1;min-width:0;overflow-wrap:anywhere;}
+.pottal-dashboard .pottal-ai-card-enhanced .pottal-ai-suggestion > svg {flex-shrink:0;color:#94a3b8;}
+.pottal-dashboard .pottal-ai-card-enhanced .pottal-ai-open {width:100%;min-height:44px;margin-top:auto;padding:12px;border:0;border-radius:8px;background:linear-gradient(110deg,#7c3aed,#5b21b6);color:#fff;font-size:13px;font-weight:600;cursor:pointer;}
+@media(max-width:700px){
+ .pottal-dashboard .pottal-ai-card.pottal-ai-card-enhanced {min-height:auto;padding:16px;}
+ .pottal-dashboard .pottal-ai-card-enhanced .pottal-ai-card-header > img {width:60px;height:60px;}
+ .pottal-dashboard .pottal-ai-card-enhanced .pottal-ai-suggestion {min-height:44px;}
+}
+
+
+/* Dashboard refinement */
+.pottal-dashboard{--pottal-primary:#6045cc;--pottal-navy:#0c1e39}.pottal-dashboard .pottal-hero.pottal-hero-v3{min-height:170px;padding:14px;gap:12px}.pottal-dashboard .pottal-hero-v3 .pottal-hero-action{min-height:170px;margin:-14px 0}.pottal-dashboard .pottal-hero-v3 .pottal-hero-logo{width:58px;height:58px}.pottal-dashboard .pottal-stat{min-height:90px}.pottal-alerts{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:14px;margin-bottom:18px}.pottal-alerts h2{font-size:16px;margin:0}.pottal-alerts button{display:block;width:100%;text-align:left;background:#f8fafc;color:#334155;border:1px solid #e2e8f0;border-radius:8px;padding:10px;margin-top:8px}.pottal-alerts button strong{margin-right:8px}.pottal-dashboard > main{overflow-x:clip!important}@media(max-width:700px){.pottal-dashboard .pottal-hero-v3 .pottal-hero-action{margin:0;min-height:120px}}

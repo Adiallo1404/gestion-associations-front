@@ -1,3 +1,4 @@
+import { useRole } from "../hooks/useRole";
 import { useEffect, useState } from "react";
 import { getCotisationById, deleteCotisation } from "../api/cotisationService";
 import { useNavigate, useParams } from "react-router-dom";
@@ -40,6 +41,7 @@ function InfoRow({ label, value, highlight }: InfoRowProps) {
 export default function CotisationDetailPage() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const {isAdminOrSuperAdmin}=useRole();
 
   const [cotisation, setCotisation] = useState<Cotisation | null>(null);
   const [loading, setLoading] = useState(true);
@@ -128,6 +130,7 @@ export default function CotisationDetailPage() {
             <InfoRow label="Date d'échéance" value={cotisation.dateEcheance ?? "—"} />
 
             <div style={st.sectionTitle}>Paiement</div>
+            {isAdminOrSuperAdmin && <button style={st.btnEdit} onClick={()=>navigate(`/paiements/${id}`)}>Historique et paiements</button>}
             <InfoRow label="Montant" value={`${cotisation.montant} ${sym}`} highlight />
             <InfoRow label="Pénalité" value={`${cotisation.montantPenalite} ${sym}`} />
             <InfoRow label="Devise" value={cotisation.devise} />
